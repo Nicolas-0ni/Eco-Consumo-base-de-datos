@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio · Eco Consumo{% endblock %}
+
+{% block contenido %}
+  <h2>Hola</h2>
+  <p class="ayuda">Iniciaste sesión como <strong>{{ email }}</strong>.</p>
+
+  <p class="pie"><a class="enlace" href="{{ url_for('logout') }}">Cerrar sesión</a></p>
+{% endblock %}

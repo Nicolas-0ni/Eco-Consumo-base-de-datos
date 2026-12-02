@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Recuperar contraseña · Eco Consumo{% endblock %}
+
+{% block contenido %}
+  <h2>Recuperá tu contraseña</h2>
+
+  {% if enviado %}
+    <p class="aviso aviso--ok">
+      Si el email tiene una cuenta, te enviamos un enlace para crear una contraseña nueva.
+      Vale por {{ minutos }} minutos.
+    </p>
+
+    {% if enlace %}
+      <div class="demo">
+        <p>Modo demostración: este es el enlace que llegaría por mail.</p>
+        <a class="enlace" href="{{ enlace }}">{{ enlace }}</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <p class="ayuda">Escribí el email con el que te registraste.</p>
+
+    <form method="post" class="formulario">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required autofocus>
+
+      <button type="submit">Enviar enlace</button>
+    </form>
+  {% endif %}
+
+  <p class="pie"><a class="enlace" href="{{ url_for('login') }}">Volver a iniciar sesión</a></p>
+{% endblock %}

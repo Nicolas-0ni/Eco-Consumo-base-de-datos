@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión · Eco Consumo{% endblock %}
+
+{% block contenido %}
+  <h2>Accedé a tu cuenta</h2>
+
+  <form method="post" class="formulario">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required autofocus>
+
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" name="password" required>
+
+    <a class="enlace enlace--derecha" href="{{ url_for('olvide_password') }}">¿Olvidaste tu contraseña?</a>
+
+    <button type="submit">Iniciar sesión</button>
+  </form>
+
+  <p class="pie">¿No tenés cuenta? <a class="enlace" href="{{ url_for('registro') }}">Creá una</a></p>
+{% endblock %}

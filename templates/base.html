@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Eco Consumo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('estilos') }}">
+</head>
+<body>
+  <main class="pagina">
+    <aside class="marca">
+      <h1 class="marca__nombre">Eco<br>Consumo</h1>
+      <p class="marca__texto">Conocé cuánto consumís y cuidá lo que usás todos los días.</p>
+    </aside>
+
+    <section class="panel">
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, texto in mensajes %}
+          <p class="aviso aviso--{{ categoria }}" role="alert">{{ texto }}</p>
+        {% endfor %}
+      {% endwith %}
+
+      {% block contenido %}{% endblock %}
+    </section>
+  </main>
+</body>
+</html>

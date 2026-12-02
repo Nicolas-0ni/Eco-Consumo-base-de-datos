@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Nueva contraseña · Eco Consumo{% endblock %}
+
+{% block contenido %}
+  <h2>Elegí una contraseña nueva</h2>
+
+  <form method="post" class="formulario">
+    <label for="password">Contraseña nueva</label>
+    <input type="password" id="password" name="password" minlength="6" required autofocus>
+
+    <label for="repetir">Repetí la contraseña</label>
+    <input type="password" id="repetir" name="repetir" minlength="6" required>
+
+    <button type="submit">Guardar contraseña</button>
+  </form>
+{% endblock %}
